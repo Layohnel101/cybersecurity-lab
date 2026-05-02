@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Track your SwiftRoute shipment in real-time. Get live status updates, estimated delivery times, and full transit history for any tracking number.">
+  <title>Track Your Shipment — SwiftRoute Logistics</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <!-- NAVBAR -->
+  <header>
+    <nav class="navbar navbar--scrolled" id="navbar" aria-label="Main navigation">
+      <div class="container">
+        <div class="navbar__inner">
+          <a href="../index.html" class="navbar__logo" aria-label="SwiftRoute Logistics — Home">
+            <div class="navbar__logo-icon" aria-hidden="true"><i class="fa-solid fa-route"></i></div>
+            Swift<span>Route</span>
+          </a>
+          <nav class="navbar__nav" aria-label="Site pages">
+            <a href="../index.html" class="navbar__link">Home</a>
+            <a href="services.html" class="navbar__link">Services</a>
+            <a href="tracker.html" class="navbar__link active">Track Shipment</a>
+            <a href="about.html" class="navbar__link">About</a>
+            <a href="contact.html" class="navbar__link">Contact</a>
+          </nav>
+          <div class="navbar__actions">
+            <a href="contact.html" class="btn btn-secondary btn-sm">Get a Quote</a>
+            <a href="tracker.html" class="btn btn-primary btn-sm">
+              <i class="fa-solid fa-magnifying-glass"></i> Track
+            </a>
+            <button class="navbar__toggle" id="navToggle" aria-label="Toggle mobile menu" aria-expanded="false">
+              <span></span><span></span><span></span>
+            </button>
+          </div>
+        </div>
+      </div>
+      <nav class="navbar__mobile" id="mobileMenu" aria-label="Mobile navigation">
+        <a href="../index.html" class="navbar__link">Home</a>
+        <a href="services.html" class="navbar__link">Services</a>
+        <a href="tracker.html" class="navbar__link active">Track Shipment</a>
+        <a href="about.html" class="navbar__link">About</a>
+        <a href="contact.html" class="navbar__link">Contact</a>
+        <a href="contact.html" class="btn btn-primary mt-md">Get a Quote</a>
+      </nav>
+    </nav>
+  </header>
+
+  <main id="main">
+
+    <!-- PAGE HERO -->
+    <section class="page-hero" aria-label="Tracker page hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../index.html">Home</a>
+          <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+          <span aria-current="page">Track Shipment</span>
+        </nav>
+        <h1 data-aos="fade-up">Track Your Shipment</h1>
+        <p data-aos="fade-up" data-aos-delay="100">
+          Enter your tracking number below for real-time updates, transit history, and estimated delivery.
+        </p>
+      </div>
+    </section>
+
+    <!-- TRACKING SECTION -->
+    <section class="section" id="tracker" style="padding-top: var(--space-2xl)" aria-labelledby="tracker-heading">
+      <div class="container">
+
+        <!-- Search Form Card -->
+        <div class="tracker-form-section" data-aos="fade-up">
+          <h2 class="section-title" id="tracker-heading">Enter Tracking Number</h2>
+          <p class="text-muted text-center mt-sm">
+            Supports SwiftRoute, DHL, FedEx, UPS, USPS, and 200+ carrier tracking numbers.
+          </p>
+
+          <form class="tracker-search" id="trackerForm" onsubmit="handleTrack(event)" aria-label="Shipment tracking form">
+            <div class="tracker-search__input-wrap">
+              <i class="fa-solid fa-barcode tracker-search__icon" aria-hidden="true"></i>
+              <input
+                type="text"
+                class="tracker-search__input"
+                id="trackingInput"
+                placeholder="e.g. SWR2024001234, 1Z999AA10123456784"
+                aria-label="Enter your tracking number"
+                autocomplete="off"
+                spellcheck="false"
+              >
+            </div>
+            <button type="submit" class="tracker-search__btn" id="trackBtn">
+              <i class="fa-solid fa-location-crosshairs" aria-hidden="true"></i>
+              Track Now
+            </button>
+          </form>
+
+          <div style="text-align:center;margin-top:1rem">
+            <span style="font-size:0.8rem;color:var(--clr-text-muted)">
+              <i class="fa-solid fa-lightbulb" style="color:var(--clr-accent)"></i>
+              Try our demo tracking numbers:
+              <button onclick="loadDemo('SWR2024001234')" style="color:var(--clr-accent);font-weight:600;cursor:pointer;background:none;border:none;font-family:inherit;font-size:inherit">SWR2024001234</button> &bull;
+              <button onclick="loadDemo('SWR2024005678')" style="color:var(--clr-accent);font-weight:600;cursor:pointer;background:none;border:none;font-family:inherit;font-size:inherit">SWR2024005678</button> &bull;
+              <button onclick="loadDemo('SWR2024009999')" style="color:var(--clr-accent);font-weight:600;cursor:pointer;background:none;border:none;font-family:inherit;font-size:inherit">SWR2024009999</button>
+            </span>
+          </div>
+        </div>
+
+        <!-- Loading Spinner -->
+        <div class="tracker-loading" id="trackerLoading" role="status" aria-live="polite" aria-label="Searching for shipment">
+          <div class="spinner" aria-hidden="true"></div>
+          <p style="color:var(--clr-text-muted);font-weight:500">Locating your shipment...</p>
+        </div>
+
+        <!-- Results -->
+        <div class="tracker-results" id="trackerResults" aria-live="polite">
+
+          <!-- Summary Card -->
+          <div class="tracking-summary" id="trackingSummary">
+            <div class="tracking-summary__header">
+              <div>
+                <div class="tracking-id">Tracking ID: <span id="resultTrackingId">—</span></div>
+                <div style="font-size:0.8rem;color:var(--clr-text-muted);margin-top:0.25rem" id="resultCarrier">Carrier: SwiftRoute Express</div>
+              </div>
+              <div style="display:flex;gap:0.75rem;align-items:center;flex-wrap:wrap">
+                <span class="status-badge status-badge--transit" id="resultStatusBadge">
+                  <span class="status-badge__dot" aria-hidden="true"></span>
+                  <span id="resultStatusText">In Transit</span>
+                </span>
+                <button onclick="window.print()" class="btn btn-outline btn-sm" aria-label="Print tracking info">
+                  <i class="fa-solid fa-print" aria-hidden="true"></i> Print
+                </button>
+                <button onclick="shareTracking()" class="btn btn-outline btn-sm" aria-label="Share tracking link">
+                  <i class="fa-solid fa-share-nodes" aria-hidden="true"></i> Share
+                </button>
+              </div>
+            </div>
+
+            <div class="tracking-details-grid">
+              <div class="tracking-detail-item">
+                <div class="tracking-detail-item__label">Origin</div>
+                <div class="tracking-detail-item__value" id="resultOrigin">—</div>
+              </div>
+              <div class="tracking-detail-item">
+                <div class="tracking-detail-item__label">Destination</div>
+                <div class="tracking-detail-item__value" id="resultDestination">—</div>
+              </div>
+              <div class="tracking-detail-item">
+                <div class="tracking-detail-item__label">Estimated Delivery</div>
+                <div class="tracking-detail-item__value" id="resultETA" style="color:var(--clr-accent)">—</div>
+              </div>
+              <div class="tracking-detail-item">
+                <div class="tracking-detail-item__label">Service Type</div>
+                <div class="tracking-detail-item__value" id="resultService">—</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Progress Steps -->
+          <div class="delivery-progress">
+            <h3 class="delivery-progress__title">Delivery Progress</h3>
+            <div class="progress-steps" role="list" aria-label="Delivery stages">
+
+              <div class="progress-step completed" role="listitem">
+                <div class="progress-step__circle" aria-label="Order placed — completed">
+                  <i class="fa-solid fa-check" aria-hidden="true"></i>
+                </div>
+                <div class="progress-step__label">Order Placed</div>
+              </div>
+
+              <div class="progress-line filled" id="line1" aria-hidden="true"></div>
+
+              <div class="progress-step completed" role="listitem">
+                <div class="progress-step__circle" aria-label="Picked up — completed">
+                  <i class="fa-solid fa-check" aria-hidden="true"></i>
+                </div>
+                <div class="progress-step__label">Picked Up</div>
+              </div>
+
+              <div class="progress-line" id="line2" aria-hidden="true"></div>
+
+              <div class="progress-step" id="transitStep" role="listitem">
+                <div class="progress-step__circle" aria-label="In transit">
+                  <i class="fa-solid fa-plane" id="transitIcon" aria-hidden="true"></i>
+                </div>
+                <div class="progress-step__label">In Transit</div>
+              </div>
+
+              <div class="progress-line" id="line3" aria-hidden="true"></div>
+
+              <div class="progress-step" id="clearanceStep" role="listitem">
+                <div class="progress-step__circle" aria-label="Customs clearance">
+                  <i class="fa-solid fa-file-check" aria-hidden="true"></i>
+                </div>
+                <div class="progress-step__label">Customs</div>
+              </div>
+
+              <div class="progress-line" id="line4" aria-hidden="true"></div>
+
+              <div class="progress-step" id="deliveredStep" role="listitem">
+                <div class="progress-step__circle" aria-label="Delivered">
+                  <i class="fa-solid fa-house-circle-check" aria-hidden="true"></i>
+                </div>
+                <div class="progress-step__label">Delivered</div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Timeline -->
+          <div class="tracking-timeline">
+            <h3 class="tracking-timeline__title">Shipment History</h3>
+            <div class="timeline" id="timelineContainer" role="log" aria-label="Shipment event history">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Error state -->
+        <div id="trackerError" style="display:none;text-align:center;padding:var(--space-3xl) 0" role="alert">
+          <i class="fa-solid fa-circle-exclamation" style="font-size:3rem;color:var(--clr-border);margin-bottom:1rem;display:block" aria-hidden="true"></i>
+          <h3 style="color:var(--clr-primary);margin-bottom:0.5rem">Tracking Number Not Found</h3>
+          <p style="color:var(--clr-text-muted);margin-bottom:1.5rem">Please double-check your tracking number and try again. It may take up to 24 hours for new shipments to appear.</p>
+          <a href="contact.html" class="btn btn-primary">Contact Support</a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- TRACKING INFO CALLOUTS -->
+    <section class="section section--alt" aria-labelledby="tracking-info-heading">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title" id="tracking-info-heading" data-aos="fade-up">Everything About Your Shipment</h2>
+          <p class="section-desc" data-aos="fade-up" data-aos-delay="100">Our tracking system gives you complete visibility — from the moment your package is picked up to the final delivery signature.</p>
+        </div>
+
+        <div class="features-grid">
+          <div class="feature-item" data-aos="fade-up">
+            <div class="feature-item__icon" aria-hidden="true"><i class="fa-solid fa-clock-rotate-left"></i></div>
+            <div>
+              <h4 class="feature-item__title">Full Event History</h4>
+              <p class="feature-item__desc">Every scan, checkpoint, and status change is logged with timestamps and location data for complete auditability.</p>
+            </div>
+          </div>
+          <div class="feature-item" data-aos="fade-up" data-aos-delay="100">
+            <div class="feature-item__icon" aria-hidden="true"><i class="fa-solid fa-bell"></i></div>
+            <div>
+              <h4 class="feature-item__title">Proactive Alerts</h4>
+              <p class="feature-item__desc">Subscribe to SMS and email notifications for every status update — no need to refresh the tracker manually.</p>
+            </div>
+          </div>
+          <div class="feature-item" data-aos="fade-up" data-aos-delay="200">
+            <div class="feature-item__icon" aria-hidden="true"><i class="fa-solid fa-calendar-check"></i></div>
+            <div>
+              <h4 class="feature-item__title">Accurate ETAs</h4>
+              <p class="feature-item__desc">AI-powered delivery time predictions factor in weather, customs, and carrier capacity for reliable ETA estimates.</p>
+            </div>
+          </div>
+          <div class="feature-item" data-aos="fade-up" data-aos-delay="300">
+            <div class="feature-item__icon" aria-hidden="true"><i class="fa-solid fa-globe"></i></div>
+            <div>
+              <h4 class="feature-item__title">200+ Carriers Supported</h4>
+              <p class="feature-item__desc">Track any shipment from any major carrier worldwide — all in one unified interface with consistent data formatting.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-banner" aria-labelledby="tracker-cta-heading">
+      <div class="container">
+        <div class="cta-banner__content">
+          <h2 id="tracker-cta-heading" data-aos="fade-up">Need Help With Your Shipment?</h2>
+          <p data-aos="fade-up" data-aos-delay="100">Our 24/7 support team is ready to assist with any tracking issues, delays, or delivery concerns.</p>
+          <div class="cta-banner__actions" data-aos="fade-up" data-aos-delay="200">
+            <a href="contact.html" class="btn btn-dark btn-lg">
+              <i class="fa-solid fa-headset"></i> Contact Support
+            </a>
+            <a href="tel:+18007943801" class="btn btn-secondary btn-lg">
+              <i class="fa-solid fa-phone"></i> +1 800 794 3801
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer__grid">
+        <div>
+          <div class="footer__brand-logo">
+            <div class="navbar__logo-icon" style="width:36px;height:36px;font-size:1rem" aria-hidden="true">
+              <i class="fa-solid fa-route"></i>
+            </div>
+            Swift<span>Route</span>
+          </div>
+          <p class="footer__brand-desc">Connecting businesses to global markets with precision freight solutions since 2006.</p>
+          <div class="footer__socials">
+            <a href="#" class="footer__social-link" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="#" class="footer__social-link" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="#" class="footer__social-link" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" class="footer__social-link" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          </div>
+        </div>
+        <div>
+          <h3 class="footer__col-title">Quick Links</h3>
+          <ul class="footer__links">
+            <li><a href="../index.html" class="footer__link"><i class="fa-solid fa-chevron-right"></i>Home</a></li>
+            <li><a href="services.html" class="footer__link"><i class="fa-solid fa-chevron-right"></i>Services</a></li>
+            <li><a href="tracker.html" class="footer__link"><i class="fa-solid fa-chevron-right"></i>Track Shipment</a></li>
+            <li><a href="about.html" class="footer__link"><i class="fa-solid fa-chevron-right"></i>About Us</a></li>
+            <li><a href="contact.html" class="footer__link"><i class="fa-solid fa-chevron-right"></i>Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer__col-title">Services</h3>
+          <ul class="footer__links">
+            <li><a href="services.html#air" class="footer__link"><i class="fa-solid fa-chevron-right"></i>Air Freight</a></li>
+            <li><a href="services.html#ocean" class="footer__link"><i class="fa-solid fa-chevron-right"></i>Ocean Freight</a></li>
+            <li><a href="services.html#road" class="footer__link"><i class="fa-solid fa-chevron-right"></i>Road Freight</a></li>
+            <li><a href="services.html#warehouse" class="footer__link"><i class="fa-solid fa-chevron-right"></i>Warehousing</a></li>
+            <li><a href="services.html#customs" class="footer__link"><i class="fa-solid fa-chevron-right"></i>Customs Clearance</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer__col-title">Contact</h3>
+          <div class="footer__contact-item">
+            <i class="fa-solid fa-location-dot"></i>
+            <span>1200 Commerce Blvd, Suite 500<br>Miami, FL 33101, USA</span>
+          </div>
+          <div class="footer__contact-item">
+            <i class="fa-solid fa-phone"></i><span>+1 800 794 3801</span>
+          </div>
+          <div class="footer__contact-item">
+            <i class="fa-solid fa-envelope"></i><span>support@swiftroute.com</span>
+          </div>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>&copy; 2024 SwiftRoute Logistics. All rights reserved.</span>
+        <div class="footer__bottom-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>
